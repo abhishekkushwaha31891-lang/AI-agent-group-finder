@@ -1,0 +1,85 @@
+﻿.\.venv\Scripts\python.exe : 2026-06-19 20:30:26,122 [WARNING] Failed to 
+initialize Google Sheets logger: [Errno 22] Invalid argument: 'https://docs.goo
+gle.com/document/d/1uHNeNSl7kyJA9Cso5uywOhMg1vksH6hlNktvnW7FjRM/edit?tab=t.0'. 
+Logging disabled.
+At line:1 char:45
++ ... for groups' ; .\.venv\Scripts\python.exe main.py > agent_run.log 2>&1
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-06-19 20:3...gging disabled. 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-06-19 20:30:26,315 [INFO] Starting workflow orchestrator...
+2026-06-19 20:30:26,316 [INFO] Adding job tentatively -- it will be properly 
+scheduled when the scheduler starts
+2026-06-19 20:30:26,316 [INFO] Adding job tentatively -- it will be properly 
+scheduled when the scheduler starts
+2026-06-19 20:30:26,316 [INFO] Adding job tentatively -- it will be properly 
+scheduled when the scheduler starts
+2026-06-19 20:30:26,319 [INFO] Adding job tentatively -- it will be properly 
+scheduled when the scheduler starts
+2026-06-19 20:30:26,946 [INFO] Searching groups for keyword: IT jobs internship
+2026-06-19 20:30:26,947 [INFO] Connecting to 149.154.167.51:443/TcpFull...
+2026-06-19 20:30:36,948 [WARNING] Attempt 1 at connecting failed: 
+TimeoutError: 
+2026-06-19 20:30:47,968 [WARNING] Attempt 2 at connecting failed: 
+TimeoutError: 
+2026-06-19 20:30:58,980 [WARNING] Attempt 3 at connecting failed: 
+TimeoutError: 
+2026-06-19 20:31:09,997 [WARNING] Attempt 4 at connecting failed: 
+TimeoutError: 
+2026-06-19 20:31:21,011 [WARNING] Attempt 5 at connecting failed: 
+TimeoutError: 
+2026-06-19 20:31:32,030 [WARNING] Attempt 6 at connecting failed: 
+TimeoutError: 
+Traceback (most recent call last):
+  File "C:\Users\MR.ABHI\AI agent for groups\main.py", line 41, in <module>
+    asyncio.run(startup())
+    ~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in 
+run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\MR.ABHI\AI agent for groups\main.py", line 31, in startup
+    await orchestrator.start()
+  File "C:\Users\MR.ABHI\AI agent for groups\agent\workflow.py", line 27, in 
+start
+    await self._run_startup_tasks()
+  File "C:\Users\MR.ABHI\AI agent for groups\agent\workflow.py", line 33, in 
+_run_startup_tasks
+    await self.group_finder.discover_groups()
+  File "C:\Users\MR.ABHI\AI agent for groups\agent\discovery.py", line 101, in 
+discover_groups
+    chats = await self.manager.scan_public_groups(keyword)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MR.ABHI\AI agent for groups\agent\telegram_client.py", line 
+70, in scan_public_groups
+    client = await self.get_client(account)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MR.ABHI\AI agent for groups\agent\telegram_client.py", line 
+44, in get_client
+    await client.connect()
+  File "C:\Users\MR.ABHI\AI agent for 
+groups\.venv\Lib\site-packages\telethon\client\telegrambaseclient.py", line 
+560, in connect
+    if not await self._sender.connect(self._connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )):
+    ^^
+  File "C:\Users\MR.ABHI\AI agent for 
+groups\.venv\Lib\site-packages\telethon\network\mtprotosender.py", line 133, 
+in connect
+    await self._connect()
+  File "C:\Users\MR.ABHI\AI agent for 
+groups\.venv\Lib\site-packages\telethon\network\mtprotosender.py", line 266, 
+in _connect
+    raise ConnectionError('Connection to Telegram failed {} 
+time(s)'.format(self._retries))
+ConnectionError: Connection to Telegram failed 5 time(s)
